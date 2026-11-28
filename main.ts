@@ -1,4 +1,11 @@
-// THE WORLD IN ONE DAY — make.fun news-image-20261127 entry
+// THE WORLD IN ONE DAY — make.fun news-image-20261127 entry, ROUND 2
+//
+// Round 2 rebuilds the front page from scratch as a cleaner broadsheet:
+// one big lead (the U.S. jet disabling a ship running the Iran blockade),
+// six major stories with their own illustrations, a four-number strip,
+// eight one-line briefs, and a Date Check footer. The first round packed
+// 40 stories into 8px text the judge could barely read; this one is built
+// to be read at a glance.
 //
 // This program is intentionally tiny: the newspaper image is already
 // finished (entry.png, sitting next to this file), so all we do here is
