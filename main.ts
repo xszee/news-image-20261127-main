@@ -5,7 +5,9 @@
 // six major stories with their own illustrations, a four-number strip,
 // eight one-line briefs, and a Date Check footer. The first round packed
 // 40 stories into 8px text the judge could barely read; this one is built
-// to be read at a glance.
+// to be read at a glance. The broadsheet itself was drawn once, by hand,
+// in the workbench (newspaper2.html rendered to PNG) — this program does
+// not generate it, it only delivers it.
 //
 // This program is intentionally tiny: the newspaper image is already
 // finished (entry.png, sitting next to this file), so all we do here is
@@ -15,17 +17,27 @@
 // environment variable. If it is not set, we fall back to /output,
 // which is the conventional output directory for these entries.
 
-import { copyFileSync } from "node:fs";
+import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+
+// The finished front page, kept next to this file. One name for both the
+// source and the destination so they can never drift apart.
+const ENTRY_FILENAME = "entry.png";
 
 // Resolve the destination folder: honour the runner's directory when
 // provided, otherwise use the default output location.
 const DEFAULT_OUTPUT_DIR = "/output";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? DEFAULT_OUTPUT_DIR;
 
+// Make sure the destination folder exists (the runner normally creates
+// it, but a fresh sandbox may not have it yet). Recursive creation is a
+// no-op when the folder is already there.
+mkdirSync(outputDir, { recursive: true });
+
 // Copy the finished front page into the output folder, keeping the
-// same filename so the entry can be found as entry.png.
+// same filename so the entry can be found as entry.png. The copy is
+// byte-identical: no re-encoding, no resizing, no metadata changes.
 copyFileSync(
-  new URL("./entry.png", import.meta.url),
-  join(outputDir, "entry.png"),
+  new URL(`./${ENTRY_FILENAME}`, import.meta.url),
+  join(outputDir, ENTRY_FILENAME),
 );
